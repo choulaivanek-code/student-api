@@ -33,4 +33,6 @@ jobs:
             git pull origin main
             mvn clean package -DskipTests
             pkill -f 'java -jar' || true
+            sleep 2
             nohup java -jar target/*.jar > ~/app.log 2>&1 &
+            echo "Déploiement terminé"
